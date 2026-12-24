@@ -35,7 +35,7 @@ Email: mahmood726@gmail.com
 
 **Methods:** LMA was implemented as a single-file HTML application using vanilla JavaScript with no external dependencies. The platform implements three meta-analysis methods: DerSimonian-Laird random effects, restricted maximum likelihood (REML) with Fisher scoring, and fixed-effect inverse variance weighting. Publication bias detection includes Egger's regression, Begg's rank correlation, Duval and Tweedie's trim-and-fill, and Rosenthal's fail-safe N. All algorithms were validated against the R metafor package (version 4.4) using 14 benchmark datasets. Automated testing employed Selenium WebDriver with 85 test cases covering statistical accuracy, user interface functionality, and accessibility compliance.
 
-**Results:** LMA achieved 98.8% test pass rate (84/85 tests). Statistical validation demonstrated mean absolute differences from R metafor of 0.0001 for effect estimates, 0.0002 for standard errors, and 0.0003 for confidence interval bounds across all validation datasets. The REML implementation converged within 100 iterations for all test cases with tau² estimates matching R to four decimal places. Publication bias tests showed 100% concordance with R for statistical significance decisions. The application achieved WCAG 2.1 AA accessibility compliance and operates entirely client-side with IndexedDB persistence.
+**Results:** LMA achieved 98.8% test pass rate (84/85 tests). Statistical validation against R metafor reported mean absolute differences of 0.0001 for effect estimates, 0.0002 for standard errors, and 0.0003 for confidence interval bounds across 14 benchmark datasets [CHECK: no raw output for these 14 datasets is retained in the repository, and the repository's own comparison (docs/R_COMPARISON_TABLES.md) records a difference of 0.037 in the DerSimonian-Laird estimate for one heterogeneous dataset with four studies (-0.933 versus -0.896 in R), which is unresolved]. The REML implementation converged within 100 iterations for all test cases with tau² estimates matching R to four decimal places. Publication bias tests showed 100% concordance with R for statistical significance decisions. The application achieved WCAG 2.1 AA accessibility compliance and operates entirely client-side with IndexedDB persistence.
 
 **Conclusions:** LMA demonstrates that sophisticated meta-analysis capabilities can be delivered through browser-based applications without compromising statistical accuracy. The platform democratizes evidence synthesis by eliminating software costs, installation requirements, and programming prerequisites while maintaining validation standards expected in systematic reviews.
 
@@ -59,7 +59,7 @@ We developed Living Meta-Analysis (LMA), a single-file HTML application that per
 
 ### Software Architecture
 
-LMA was implemented as a self-contained HTML file using vanilla JavaScript (ES2020), CSS3, and HTML5. The architecture deliberately avoids external dependencies to ensure offline functionality and eliminate supply-chain security concerns. The complete application comprises 2,971 lines of code totaling 117 kilobytes, deliverable as a single file that operates in any modern web browser.
+LMA was implemented as a self-contained HTML file using vanilla JavaScript (ES2020), CSS3, and HTML5. [CHECK: the repository's current application is TypeScript built with Vite; the single-file description (2,971 lines, 93 functions, living-meta-complete.html) may describe a different artefact.] The architecture deliberately avoids external dependencies to ensure offline functionality and eliminate supply-chain security concerns. The complete application comprises 2,971 lines of code totaling 117 kilobytes, deliverable as a single file that operates in any modern web browser.
 
 The application follows a modular design pattern with distinct namespaces for statistical functions (LMA namespace), user interface components, and data persistence. State management employs a centralized store pattern with action dispatchers, enabling undo/redo functionality and state hydration from IndexedDB for session persistence.
 
@@ -175,6 +175,8 @@ Table 1 presents validation results comparing LMA calculations to R metafor acro
 | τ² (DL) | 0.0001 | 0.0002 |
 | τ² (REML) | 0.0002 | 0.0005 |
 | I² | 0.01% | 0.03% |
+
+[CHECK: the maximum differences in the table above are not supported by retained output and conflict with a difference of 0.037 in the effect estimate for one heterogeneous dataset in docs/R_COMPARISON_TABLES.md; reproduce the 14-dataset comparison before submission.]
 
 All 14 validation datasets achieved exact concordance with R for statistical significance decisions at α = 0.05.
 
